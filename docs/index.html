@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Scout: find out where your Windows storage went</title>
+<meta name="description" content="A free Windows app that scans your drive, finds what is safe to clear, and puts it in the Recycle Bin only when you say Yes. Undo puts it back.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --ink:#16203a; --muted:#5a6580; --blue:#2f5bea; --bg:#f5f7fc; --card:#fff; --line:#e1e6f2; --green:#1d8a4e; --amber:#b86e00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  a { color:var(--blue); }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 20px; }
+  header.hero { background:linear-gradient(160deg,#16203a,#24366b); color:#fff; padding:56px 0 64px; }
+  .hero .wrap { display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+  .hero img.logo { width:180px; height:180px; border-radius:28px; background:#fff; padding:10px; flex:none; }
+  .hero h1 { font-size:2.6rem; margin:0 0 8px; line-height:1.15; }
+  .hero p.lead { font-size:1.2rem; color:#d6def5; margin:0 0 24px; max-width:560px; }
+  .btn { display:inline-block; background:#fff; color:var(--ink); font-weight:600; padding:13px 26px; border-radius:10px; text-decoration:none; margin:0 10px 10px 0; }
+  .btn.primary { background:#4c7bff; color:#fff; }
+  .btn:hover { filter:brightness(1.06); }
+  .small { font-size:.9rem; color:#b9c4e4; }
+  section { padding:52px 0; }
+  h2 { font-size:1.8rem; margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); }
+  .tag { display:inline-block; font-size:.8rem; font-weight:600; padding:2px 10px; border-radius:20px; margin-right:6px; }
+  .t-safe { background:#e3f5ea; color:var(--green); } .t-review { background:#fff1dc; color:var(--amber); } .t-leave { background:#eceef3; color:#4a5268; }
+  figure { margin:0 0 34px; }
+  figure img { width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:0 6px 24px rgba(22,32,58,.08); background:#fff; }
+  figcaption { color:var(--muted); margin-top:8px; font-size:.95rem; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start; }
+  ol.steps { padding-left:22px; } ol.steps li { margin-bottom:8px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+  summary { font-weight:600; cursor:pointer; }
+  details p { color:var(--muted); margin:10px 0 2px; }
+  .alt { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  footer { padding:30px 0 40px; color:var(--muted); font-size:.9rem; }
+  @media (max-width:720px) {
+    .hero h1 { font-size:2rem; } .hero img.logo { width:120px; height:120px; }
+    .two { grid-template-columns:1fr; } section { padding:38px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo-full.png" alt="Storage Scout logo: binoculars">
+    <div>
+      <h1>Storage Scout</h1>
+      <p class="lead">Running out of space and not sure where it went? Storage Scout scans your Windows drive, shows your biggest storage problems in plain language, and helps you clear what is safe, with an Undo button if you change your mind.</p>
+      <a class="btn primary" id="download" href="#">Download for Windows (free)</a>
+      <a class="btn" href="#how">How it works</a>
+      <div class="small">Windows 10 and 11 · a single .exe, no install, no Python needed · nothing leaves your PC</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Finds where the space went</h3><p>Scans your whole drive in about a minute and groups what it finds: temp files, browser caches, old installers, duplicates, big files you haven't opened in 6+ months.</p></div>
+      <div class="card"><h3>Tells you what is safe</h3><p>Every finding gets a label and a plain reason:<br><span class="tag t-safe">Safe to clear</span><span class="tag t-review">Review first</span><span class="tag t-leave">Leave alone</span></p></div>
+      <div class="card"><h3>Cleans up only when you say Yes</h3><p>Tick what you want gone, read the summary, click Yes. Everything goes to the Recycle Bin, never deleted for good.</p></div>
+      <div class="card"><h3>Undo, then double-checks</h3><p>One click puts it all back. Storage Scout then checks every item is in place with the same size and contents.</p></div>
+      <div class="card"><h3>Practice run</h3><p>Try the whole clean-up on harmless sample files first. Nothing of yours is touched, and the samples are removed when you close the app.</p></div>
+      <div class="card"><h3>Monthly check (optional)</h3><p>Turn it on and Storage Scout reminds you on the 1st of each month how much space you could free. It never deletes anything by itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="plus">
+  <div class="wrap">
+    <h2>Storage Scout Plus</h2>
+    <p>Everything above is free, for good. Plus adds a few conveniences for people who want them, and helps keep the project going. <b>Coming soon:</b> about $1 a month or $8 a year.</p>
+    <div class="grid">
+      <div class="card"><h3>Organize into folders <span class="tag t-review">Free beta</span></h3><p>Sort a messy Downloads or Desktop into folders by type or by month in one click, with a preview first and Undo after. Free for everyone during the beta; it joins Plus later.</p></div>
+      <div class="card"><h3>Space over time</h3><p>A chart of your free space after every scan, so you can see where it's heading.</p></div>
+      <div class="card"><h3>Weekly check</h3><p>Get the reminder every Monday instead of once a month.</p></div>
+      <div class="card"><h3>Clean up from the reminder</h3><p>One click opens Clean up with the safe items ticked. You still check the list and say Yes.</p></div>
+    </div>
+    <figure style="margin-top:24px"><img src="img/space-over-time.png" alt="Space over time chart showing free space after each scan" loading="lazy">
+      <figcaption>Space over time (example data). Only the license key is ever checked online; scan results never leave your PC.</figcaption></figure>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <figure><img src="img/main.png" alt="Storage Scout main window listing findings ranked by size" loading="lazy">
+      <figcaption>Your biggest storage problems, ranked by how much space they would free. File names are hidden by default so you can share your screen.</figcaption></figure>
+    <figure><img src="img/cleanup.png" alt="Clean up window with checkboxes" loading="lazy">
+      <figcaption>Clean up: you choose exactly what goes. (Shown with the Practice run sample files.)</figcaption></figure>
+    <div class="two">
+      <figure><img src="img/summary.png" alt="Summary window showing space freed and a fun fact" loading="lazy">
+        <figcaption>After a clean-up: how much space you freed, what was moved, and a fun fact about what that space could hold.</figcaption></figure>
+      <figure><img src="img/monthly.png" alt="Monthly check reminder window" loading="lazy">
+        <figcaption>The optional monthly reminder, in the corner of your screen.</figcaption></figure>
+    </div>
+    <figure><img src="img/undo-check.png" alt="Banner confirming undo check: all items back in place" loading="lazy">
+      <figcaption>After Undo, a read-only check confirms every item is back, same size and contents.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Built to be safe</h2>
+    <div class="grid">
+      <div class="card"><h3>Never touches Windows</h3><p>The Windows folder, Program Files, ProgramData and app settings are blocked. It won't even suggest them.</p></div>
+      <div class="card"><h3>Recycle Bin only</h3><p>Nothing is permanently deleted. If your Recycle Bin is too small or set to delete immediately, that item is skipped.</p></div>
+      <div class="card"><h3>Checks before it acts</h3><p>If a file changed since the scan, or a browser is still open, Storage Scout leaves it alone and tells you why.</p></div>
+      <div class="card"><h3>Private</h3><p>No account, no internet connection needed, no tracking. Your scan results never leave your PC.</p></div>
+      <div class="card"><h3>Honest about limits</h3><p>It tells you what it could not measure: folders that need admin rights, OneDrive online-only files, and hard links that make Windows folders look bigger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap two">
+    <div>
+      <h2>Get started</h2>
+      <ol class="steps">
+        <li>Click <b>Download for Windows</b> and open <b>StorageScout.zip</b>.</li>
+        <li>Drag <b>StorageScout.exe</b> out of the zip, for example onto your Desktop.</li>
+        <li>Double-click it. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b> (see FAQ).</li>
+        <li>Click <b>Scan</b>. In about a minute you'll see your biggest storage problems.</li>
+        <li>Not sure yet? Click <b>Practice run</b> to try a clean-up on sample files.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>FAQ</h2>
+      <details><summary>Why does Windows say "Windows protected your PC"?</summary>
+        <p>Storage Scout is a free student project and isn't signed with a paid code-signing certificate, so SmartScreen doesn't recognise it yet. Click More info, then Run anyway. The full source code is on this project's GitHub page if you want to check it.</p></details>
+      <details><summary>Can it delete something important?</summary>
+        <p>It only offers items in your own user folder, blocks Windows and program folders, and sends everything to the Recycle Bin. Undo puts it back.</p></details>
+      <details><summary>Does it need admin rights or the internet?</summary>
+        <p>No to both. It runs with normal rights and works fully offline.</p></details>
+      <details><summary>Why couldn't it clean my Edge cache?</summary>
+        <p>Edge keeps running in the background (Startup boost). Close Edge fully, or turn off Startup boost in Edge settings, then scan again.</p></details>
+      <details><summary>Do I have to pay?</summary>
+        <p>No. Scanning, Clean up, Undo, the undo check and Practice run are free. Plus is optional and only adds conveniences.</p></details>
+      <details><summary>Mac?</summary>
+        <p>Windows only for now.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Found a problem?</h2>
+    <p>Please <a id="issues" href="#">report it on GitHub Issues</a>. Say what you clicked and what happened, plus your Windows version. Please don't paste file names, your account name or screenshots with names shown.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Storage Scout · a student project · <a id="source" href="#">source code</a></div>
+</footer>
+
+<script>
+  // On GitHub Pages the address is https://OWNER.github.io/REPO/, so the links work without editing.
+  (function () {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    var repo = location.pathname.split("/").filter(Boolean)[0];
+    var base = (m && repo) ? "https://github.com/" + m[1] + "/" + repo : null;
+    var dl = document.getElementById("download"), is = document.getElementById("issues"), src = document.getElementById("source");
+    if (base) {
+      dl.href = base + "/releases/latest/download/StorageScout.zip";
+      is.href = base + "/issues/new/choose";
+      src.href = base;
+    } else {
+      // Opened from your own PC: point at the local build instead.
+      dl.href = "../dist/StorageScout.zip";
+      dl.title = "Local preview: links to dist\\StorageScout.zip";
+      is.href = src.href = "https://github.com/";
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Storage Scout Plus - test keys
+==============================
+These unlock Plus ONLY while no store is connected (STORE_URL is empty in scout/plus.py).
+Any key that starts with SSPLUS-TEST- followed by at least 4 characters works, for example:
+
+    SSPLUS-TEST-DEMO-0001
+    SSPLUS-TEST-CLASS-2026
+
+Once you set STORE_URL to your Lemon Squeezy product, test keys stop working and only
+bought keys are accepted.

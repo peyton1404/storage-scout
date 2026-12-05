@@ -1,0 +1,15 @@
+# Build output (the .exe/.zip goes on GitHub Releases, not in the repo)
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+*.pkl
+
+# Class files and personal notes
+*.docx
+DEMO-NOTES.md
+screenshots/
+
+# Class memo (has my name)
+P3 Memo*.pdf
